@@ -1,1 +1,3 @@
-Welcome to the stumble wiki!
+Welcome to the Stumble wiki!
+
+
