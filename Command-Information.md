@@ -8,7 +8,23 @@ No commands.
 
 ## audioplayer
 
-No commands.
+##### `play`
+
+Usage:
+
+* `play KEY_NAME`
+
+##### `next`
+
+Usage:
+
+* `next`
+
+##### `stop`
+
+Usage:
+
+* `stop`
 
 ## audioplayer
 
