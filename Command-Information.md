@@ -16,14 +16,12 @@ No commands.
 
 Usage:
 
-* `stream`
 * `stream AUDIO_URL`
 
 ##### `save`
 
 Usage:
 
-* `save`
 * `save KEY_NAME AUDIO_URL`
 
 ## database
