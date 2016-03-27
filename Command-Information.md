@@ -10,6 +10,22 @@ No commands.
 
 No commands.
 
+## audioplayer
+
+##### `stream`
+
+Usage:
+
+* `stream`
+* `stream AUDIO_URL`
+
+##### `save`
+
+Usage:
+
+* `save`
+* `save KEY_NAME AUDIO_URL`
+
 ## database
 
 No commands.
