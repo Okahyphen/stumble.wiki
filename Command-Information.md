@@ -12,7 +12,13 @@ No commands.
 
 Usage:
 
+* `play`
 * `play KEY_NAME`
+
+The `play` command looks up the given key against the database, and attempts to play the associated audio clip from disk. 
+
+If there is audio playing, and room in the queue, the clip will be place into the queue.
+
 
 ##### `next`
 
@@ -20,13 +26,36 @@ Usage:
 
 * `next`
 
+The `next` command stops any audio playing, and attempts to play the next clip on the queue.
+
 ##### `stop`
 
 Usage:
 
 * `stop`
 
-## audioplayer
+The `stop` command stops any audio playback, and does not involve the queue in any way.
+
+##### `find`
+
+Usage:
+
+* `find`
+* `find QUERY`
+
+##### `gain`
+
+Usage:
+
+* `gain`
+
+##### `clear`
+
+Usage:
+
+* `clear`
+
+## audiostream
 
 ##### `stream`
 
