@@ -4,7 +4,34 @@ It is sorted by each extension.
 
 ## audio
 
-No commands.
+##### `gain`
+
+Usage:
+
+* `gain`
+* `gain LEVEL`
+
+The `gain` command sets the internal gain of all audio. Valid values range between `1` and `100`, inclusive. Going outside this range sets the gain to either borderline.
+
+Given no `LEVEL`, it simply returns the current gain.
+
+##### `mute`
+
+Usage:
+
+* `mute`
+
+The `mute` command toggles a self-mute on the bot.
+
+##### `feedback`
+
+Usage:
+
+* `feedback`
+
+The `feedback` command causes all audio output to be fed back into the audio input.
+
+This command is ignored if the bot is busy with other audio related tasks.
 
 ## audioplayer
 
@@ -13,9 +40,9 @@ No commands.
 Usage:
 
 * `play`
-* `play KEY_NAME`
+* `play KEY`
 
-The `play` command looks up the given key against the database, and attempts to play the associated audio clip from disk. 
+The `play` command looks up the given key against the database, and attempts to play the associated audio clip from disk.
 
 If there is audio playing, and room in the queue, the clip will be place into the queue.
 
@@ -26,7 +53,7 @@ Usage:
 
 * `next`
 
-The `next` command stops any audio playing, and attempts to play the next clip on the queue.
+The `next` command stops any audio playing, and attempts to play the next clip in the queue.
 
 ##### `stop`
 
@@ -43,17 +70,18 @@ Usage:
 * `find`
 * `find QUERY`
 
-##### `gain`
+The `find` command searches the database for audio keys, returning keys, the uploader of each, and the date which it was added. `QUERY` is a substring to match against.
 
-Usage:
+Providing no `QUERY` will return _all_ keys.
 
-* `gain`
 
 ##### `clear`
 
 Usage:
 
 * `clear`
+
+The `clear` command clears all entries in the queue.
 
 ## audiostream
 
@@ -63,11 +91,36 @@ Usage:
 
 * `stream AUDIO_URL`
 
+The `stream` command downloads a valid audio file from the provided URL, plays it, and deletes the file afterwards.
+
+You can not queue streams.
+
 ##### `save`
 
 Usage:
 
-* `save KEY_NAME AUDIO_URL`
+* `save KEY AUDIO_URL`
+
+The `save` commands downloads a valid audio file from the provided URL, stores it on disk, records the location, and creates a database entry.
+
+There can not be duplicate keys stored in the database.
+
+
+##### `rename`
+
+Usage:
+
+* `rename KEY`
+
+The `rename` command is used to change the key associated with a previously saved audio file. The bot will prompt the user for a followup message, that will become the new key value.
+
+##### `delete`
+
+Usage:
+
+* `delete KEY`
+
+The `delete` command removes a key entry from the database, and removes the file associated with it from disk.
 
 ## database
 
@@ -90,6 +143,33 @@ The user will be informed in the event that the given text does not match any lo
 
 ## io
 
+
+##### `get`
+
+Usage:
+
+* `get KEY`
+
+The `get` command returns the message associated with the given key.
+
+##### `set`
+
+Usage:
+
+* `set KEY`
+
+The `set` command associates a message with the given key. The user will be prompted for a followup message, which will become the associated value.
+
+There can not be duplicate keys stored in the database.
+
+##### `unset`
+
+Usage:
+
+* `unset KEY`
+
+The `unset` command removes a key and message pair from the database.
+
 ##### `echo`
 
 Usage:
@@ -98,15 +178,6 @@ Usage:
 
 The `echo` command simply replies to the invoking user with `TEXT`.
 
-##### `feedback`
-
-Usage:
-
-* `feedback`
-
-The `feedback` command causes all audio output to be fed back into the audio input.
-
-This command is ignored if the bot is busy with other audio related tasks.
 ## log
 
 ## movement
@@ -204,3 +275,11 @@ Usage:
 * `channel-id`
 
 The `channel-id` command returns the numeric ID of the invoking user's current channel.
+
+##### `commands`
+
+Usage:
+
+* `commands`
+
+The `commands` command lists the currently available commands loaded into the bot.
