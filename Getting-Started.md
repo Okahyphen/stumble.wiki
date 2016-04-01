@@ -26,7 +26,7 @@ To use Stumble, and the major features of the Standard Extension Library, you'll
 
 This is where things might start to get frustrating for Windows users. Unix-like systems _should_ be good to go, however, as the dependencies are very standard.
 
-You'll need a C/C++ compiler of some sort, Python (2.x, preferrably 2.7), and `make`. Now is the time to head over to the [installation][node-gyp-install] instructions for [`node-gyp`][node-gyp] and start reading.
+You'll need a C/C++ compiler of some sort, Python (2.x, preferably 2.7), and `make`. Now is the time to head over to the [installation][node-gyp-install] instructions for [`node-gyp`][node-gyp] and start reading.
 
 #### SQLite3
 
