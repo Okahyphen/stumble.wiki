@@ -70,10 +70,9 @@ Usage:
 * `find`
 * `find QUERY`
 
-The `find` command searches the database for audio keys, returning keys, the uploader of each, and the date which it was added. `QUERY` is a substring to match against.
+The `find` command searches the database for audio keys, returning keys, the uploader of each, and the date which it was added. `QUERY` is a substring to match against individual keys.
 
 Providing no `QUERY` will return _all_ keys.
-
 
 ##### `clear`
 
@@ -143,7 +142,6 @@ The user will be informed in the event that the given text does not match any lo
 
 ## io
 
-
 ##### `get`
 
 Usage:
@@ -169,6 +167,17 @@ Usage:
 * `unset KEY`
 
 The `unset` command removes a key and message pair from the database.
+
+##### `search`
+
+Usage:
+
+* `search`
+* `search QUERY`
+
+The `search` command searches the database for message keys, returning keys, number of images contained in the message, the uploader of each, and the date which it was added. `QUERY` is a substring to match against individual keys.
+
+Providing no `QUERY` will return _all_ keys.
 
 ##### `echo`
 
