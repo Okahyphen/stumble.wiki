@@ -197,6 +197,8 @@ The `echo` command simply replies to the invoking user with `TEXT`.
 
 ## log
 
+No commands.
+
 ## movement
 
 ##### `leave`
@@ -228,6 +230,16 @@ Usage:
 * `afk`
 
 The `afk` command sends the bot to the AFK channel specified in the config.
+
+The invoking user will be informed if there is no specified channel, or the specified channel can not be found.
+
+##### `home`
+
+Usage:
+
+* `home`
+
+The `home` command sends the bot to the Home channel specified in the config.
 
 The invoking user will be informed if there is no specified channel, or the specified channel can not be found.
 
