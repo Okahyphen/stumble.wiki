@@ -3,4 +3,5 @@
 * [Configuring](https://github.com/Okahyphen/stumble/wiki/Configuring)
 * [Standard Extension Library](https://github.com/Okahyphen/stumble/wiki/Standard-Extension-Library)
 * [SEL Command Information](https://github.com/Okahyphen/stumble/wiki/SEL-Command-Information)
+* [API](https://github.com/Okahyphen/stumble/wiki/API)
 * [User Guide](https://github.com/Okahyphen/stumble/wiki/User-Guide)
