@@ -140,13 +140,13 @@ Passing nothing, the bot will provide a link to this page.
 
 The user will be informed in the event that the given text does not match any loaded command, or in the event that the command offers no information.
 
-##### `commands`
+##### `help`
 
 Usage:
 
-* `commands`
+* `help`
 
-The `commands` command lists the all of the commands currently loaded in the bot.
+The `help` command lists the all of the commands currently loaded in the bot.
 
 ## io
 
