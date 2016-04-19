@@ -27,6 +27,7 @@ This section of the wiki shows the outline of the configuration object.
   * <a href="">`io`</a>
     * <a href="">`operator`</a>
   * <a href="">`log`</a>
+    * <a href="">`directory`</a>
   * <a href="">`movement`</a>
     * <a href="">`afk`</a>
     * <a href="">`home`</a>
