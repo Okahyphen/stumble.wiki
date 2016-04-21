@@ -10,6 +10,8 @@ This section of the wiki shows the outline of the configuration object.
   * <a href="">`port`</a>
   * <a href="">`username`</a>
   * <a href="">`password`</a>
+  * <a href="">`key`</a>
+  * <a href="">`cert`</a>
 * <a href="">`Extensions`</a>
   * <a href="">`audio`</a>
     * <a href="">`directory`</a>
