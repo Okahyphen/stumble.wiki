@@ -63,12 +63,20 @@ This section of the wiki shows the outline of the configuration object.
 
 == Explanations
 
-Note that all property names (keys) are case sensitive. `extensions` is not the same as `Extensions`, and Stumble will make no attempts to spot these mistakes for you.
+This section explains individual parts of the configuration object.
 
-Note that valid JSON requires double quotes around all _property names_, but JS does not.
+Note that:
+
+* All property names (keys) are case sensitive. `extensions` is not the same as `Extensions`, and Stumble will make no attempts to spot these mistakes for you.
+
+* Valid JSON requires double quotes around all _property names_, but JS does not.
 This document will generally use JSON syntax in examples, since it is valid in both contexts.
 
-Note that three dots `...` indicate that data has been omitted for brevity. Take this as a _fill in the blanks_ kind of hint.
+* Three dots `...` indicate that data has been omitted for brevity. Take this as a _fill in the blanks_ kind of hint.
+
+* Any time a _path_ is involved, unless it is absolute, it is resolved relative to the current working directory responsible for executing whatever ultimately starts Stumble.
+Care must be taken to ensure that your paths are correct.
+When in doubt, use absolute paths.
 
 === `operator`
 
