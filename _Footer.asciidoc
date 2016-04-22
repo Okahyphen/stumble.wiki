@@ -1,0 +1,5 @@
+_Stumble is created with love._
+
+https://github.com/Okahyphen/stumble/releases[Releases] |
+https://github.com/Okahyphen/stumble/graphs/contributors[Contributors] |
+https://www.npmjs.com/package/stumble[Package]
