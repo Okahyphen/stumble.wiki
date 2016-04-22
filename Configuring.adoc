@@ -1,0 +1,153 @@
+= Make Stumble yours.
+
+== The Config
+
+Stumble instances are configured by way of a simple JavaScript object.
+
+For users of
+https://github.com/Okahyphen/stumble-cli[`stumble-cli`]
+, the configuration object should be contained in a JSON file. It is passed to the command line application with the `--config` (`-c`) flag.
+
+For direct users of
+https://github.com/Okahyphen/stumble[`stumble`], the configuration object can be written directly in JS, or included (with `require`) from a JSON file.
+It is passed as the first and only argument to the `Stumble` constructor.
+
+The rest of the document will be an outline followed by explanations of each key & value in the configuration object.
+Basic understanding of valid JSON types and structure will help out here, but it's pretty straight forward.
+
+See
+https://raw.githubusercontent.com/Okahyphen/stumble/master/examples/config.json[`example.json`] for additional syntax hints.
+
+== Outline
+
+This section of the wiki shows the outline of the configuration object.
+
+* <<operator,`operator`>>
+* <<mumble,`mumble`>>
+** <<mumble,`server`>>
+** <<mumble,`port`>>
+** <<mumble,`username`>>
+** <<mumble,`password`>>
+** <<mumble,`key`>>
+** <<mumble,`cert`>>
+* <<extensions,`extensions`>>
+** <<audio, `audio`>>
+*** <<audio,`directory`>>
+*** <<audio, `gain`>>
+** <<audioplayer,`audioplayer`>>
+*** <<audioplayer,`autoplay`>>
+*** <<audioplayer,`delay`>>
+*** <<audioplayer,`maxqueue`>>
+*** <<audioplayer,`operator`>>
+** <<audiostream,`audiostream`>>
+*** <<audiostream,`maxsize`>>
+** <<database,`database`>>
+*** <<database,`location`>>
+** <<info,`info`>>
+** <<io,`io`>>
+*** <<io,`operator`>>
+** <<log,`log`>>
+*** <<log,`directory`>>
+** <<movement,`movement`>>
+*** <<movement,`afk`>>
+*** <<movement,`home`>>
+** <<parser,`parser`>>
+** <<permissions,`permissions`>>
+*** <<permissions,`maxlevel`>>
+*** <<permissions,`superuser`>>
+*** <<permissions,`warningtime`>>
+** <<system,`system`>>
+** <<time,`time`>>
+** <<usersystem,`usersystem`>>
+** <<util,`util`>>
+
+== Explanations
+
+Note that all property names (keys) are case sensitive. `extensions` is not the same as `Extensions`, and Stumble will make no attempts to spot these mistakes for you.
+
+Note that valid JSON requires double quotes around all _property names_, but JS does not.
+This document will generally use JSON syntax in examples, since it is valid in both contexts.
+
+Note that three dots `...` indicate that data has been omitted for brevity. Take this as a _fill in the blanks_ kind of hint.
+
+=== `operator`
+
+* Type: `String`
+* Required
+* Example: `"operator": "!"`
+
+
+The `operator` is the string value that commands should be prefixed with, differentiating them from regular messages.
+
+----
+echo a regular message, ignored by Stumble.
+
+!echo a command, and it's message body.
+----
+
+'''
+
+=== `mumble`
+
+* Type: `Object`
+* Required
+* Example: `"mumble": { ... }`
+
+The `mumble` object contains properties pertaining to connecting to the target mumble server, and providing identification for Stumble.
+
+==== `server`
+
+* Type: `String`
+* Required
+* Example: `"server": "127.0.0.1"`
+
+The `server` is a string value representing the address of the Mumble server to connect to. `mumble://` is prefixed internally, so you should not include it in the address.
+
+==== `port`
+
+* Type: `Number` (`Integer`)
+* Required
+* Example: `"port": 64738`
+
+The `port` is an integer value specifying the port of the Mumble server to connect to.
+
+==== `username`
+
+* Type: `String`
+* Required
+* Example: `"username": "A Stumble Bot"`
+
+The `username` is a string value representing the user name Stumble will identify as, in the Mumble server. It must adhere to the user name rules set by the server.
+
+==== `password`
+
+* Type: `String`
+* Optional-ish
+* Example: `"password": "super secret !"`
+
+The `password` is a string value representing the password Stumble will use to access the Mumble server.
+If the server has no password, this should be set as the empty string (`""`).
+
+The `password` is plain text. To avoid having plain text passwords floating around:
+
+* create a `key` and `cert`
+* use the password to connect to the Mumble server once
+* register Stumble in the server
+
+Afterwards this field can be omitted.
+
+==== `key`
+
+* Type: `String`
+* Optional
+* Example: `"key": "id/key.pem"`
+
+The `key` is a string value representing the path to an SSL key file.
+
+==== `cert`
+
+* Type: `String`
+* Optional
+* Example: `"key": "id/cert.pem"`
+
+The `cert` is a string value representing the path to an SSL certificate file.
