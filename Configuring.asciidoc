@@ -16,7 +16,8 @@ The rest of the document will be an outline followed by explanations of each key
 Basic understanding of valid JSON types and structure will help out here, but it's pretty straight forward.
 
 See
-https://raw.githubusercontent.com/Okahyphen/stumble/master/examples/config.json[`example.json`] for additional syntax hints.
+https://raw.githubusercontent.com/Okahyphen/stumble/master/examples/config.json[`example.json`]
+for additional syntax hints.
 
 == Outline
 
@@ -66,6 +67,10 @@ This section of the wiki shows the outline of the configuration object.
 This section explains individual parts of the configuration object.
 
 Note that:
+
+* The configuration object is subject to _mutatations_. Stumble does not clone the object in any way, and in several instances changes certain values on the object. This will cause all references held to the object to change as well. This also means external reference can alter the state of the config.
+For `stumble` users, it's best not to hold on to the configuration object once you pass it off, and proceed as though you've given Stumble full ownership of the object.
+Extensions should provide API for changing certain properties, and, if need be, the configuration object can be found in the `.config` instance property.
 
 * All property names (keys) are case sensitive. `extensions` is not the same as `Extensions`, and Stumble will make no attempts to spot these mistakes for you.
 
@@ -159,3 +164,80 @@ The `key` is a string value representing the path to an SSL key file.
 * Example: `"key": "id/cert.pem"`
 
 The `cert` is a string value representing the path to an SSL certificate file.
+
+'''
+
+=== `extensions`
+
+* Type: `Object`
+* Optional
+* Example: `"extensions": { ... }`
+
+The `extensions` object contains properties representing extension names.
+It is primarily used to load extensions found in the
+https://github.com/Okahyphen/stumble/wiki/Standard-Extension-Library[Standard Extension Library], and to specify options for said extensions.
+
+It _may_ be used by third party extensions, so long as their names do not conflict with any Standard Extensions. Do note that extraneous extensions will not be automatically loaded in any way, shape, or form.
+
+To load a Standard Extension, `extensions` must simply contain a _property name_ (key) matching the name of the extension, holding a _truthy_ value. The cleanest value to provide is `true`, but some extensions have required sub properties, and as such will need an object, `{ ... }`, to house them.
+
+To load zero extensions, provide an empty object `{}`. If you omit this, Stumble will always load a default extensions object of `{ "system": true }`.
+
+Here is a short example, loading the `movement`, `time`, and `util` Standard Extensions.
+Note that even though `system` is present, it will not be loaded because it holds a _falsy_ value.
+Also note that `a third party` is *not* a Standard Extension, so Stumble won't do anything with it, or to it.
+
+[source,json]
+----
+{
+  "extensions": {
+    "movement": {
+      "home": "Bot's home channel."
+    },
+    "system": false,
+    "time": true,
+    "util": true,
+    "a third party": {
+      "some option": 64
+    }
+  }
+}
+----
+
+Again, see
+https://raw.githubusercontent.com/Okahyphen/stumble/master/examples/config.json[`example.json`]
+for a more complete structure.
+
+Now we will dive into each Standard Extension, and its possible options.
+Keep in mind, all extensions are _optional_, though some depend on others.
+
+==== `audio`
+
+* Type: `Object`
+* Required by: `audioplayer`, `audiostream`
+* Requires options
+* Example: `"audio": { ... }`
+
+The `audio` extension loads the corresponding Standard Extension, and houses properties pertaining to its functionality.
+
+Options:
+
+===== `directory`
+
+* Type: 'String'
+* Required
+* Example: `"directory": "/path/to/my/audio"`
+
+The `directory` option specifies the directory used to store audio files and subdirectories.
+
+Like all paths in the configuration, if not absolute, it is resolve relative to the _working directory_ responsible for executing Stumble.
+
+Take care to ensure the path is correct.
+
+===== `gain`
+
+* Type: `Number` (`Float`)
+* Required
+* Example: `"gain": 0.5`
+
+The `gain` options specifies the audio playback gain level. It must be _float_ between `0.01` and `1.0`, inclusive. If outside this range, it will be clamped to the nearest minimum/maximum.
