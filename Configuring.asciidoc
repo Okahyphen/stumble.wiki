@@ -240,4 +240,4 @@ Take care to ensure the path is correct.
 * Required
 * Example: `"gain": 0.5`
 
-The `gain` options specifies the audio playback gain level. It must be _float_ between `0.01` and `1.0`, inclusive. If outside this range, it will be clamped to the nearest minimum/maximum.
+The `gain` option specifies the audio playback gain level. It must be a _float_ between `0.01` and `1.0`, inclusive. If outside this range, it will be clamped to the nearest minimum/maximum.
