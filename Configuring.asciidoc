@@ -68,11 +68,11 @@ This section explains individual parts of the configuration object.
 
 Note that:
 
-* The configuration object is subject to _mutatations_. Stumble does not clone the object in any way, and in several instances changes certain values on the object. This will cause all references held to the object to change as well. This also means external reference can alter the state of the config.
+* The configuration object is subject to _mutations_. Stumble does not clone the object in any way, and in several instances changes certain values on the object. This will cause all references held to the object to change as well. This also means an external reference can alter the state of the config.
 For `stumble` users, it's best not to hold on to the configuration object once you pass it off, and proceed as though you've given Stumble full ownership of the object.
 Extensions should provide API for changing certain properties, and, if need be, the configuration object can be found in the `.config` instance property.
 
-* All property names (keys) are case sensitive. `extensions` is not the same as `Extensions`, and Stumble will make no attempts to spot these mistakes for you.
+* All _property names_ (keys) are case sensitive. `extensions` is not the same as `Extensions`, and Stumble will make no attempts to spot these mistakes for you.
 
 * Valid JSON requires double quotes around all _property names_, but JS does not.
 This document will generally use JSON syntax in examples, since it is valid in both contexts.
