@@ -215,16 +215,16 @@ Keep in mind, all extensions are _optional_, though some depend on others.
 
 * Type: `Object`
 * Required by: `audioplayer`, `audiostream`
-* Requires options
+* Requires additional options
 * Example: `"audio": { ... }`
 
-The `audio` extension loads the corresponding Standard Extension, and houses properties pertaining to its functionality.
+The `audio` extension property loads the corresponding Standard Extension, and houses properties pertaining to its functionality.
 
 Options:
 
 ===== `directory`
 
-* Type: 'String'
+* Type: `String`
 * Required
 * Example: `"directory": "/path/to/my/audio"`
 
@@ -241,3 +241,55 @@ Take care to ensure the path is correct.
 * Example: `"gain": 0.5`
 
 The `gain` option specifies the audio playback gain level. It must be a _float_ between `0.01` and `1.0`, inclusive. If outside this range, it will be clamped to the nearest minimum/maximum.
+
+==== `audioplayer`
+
+* Type: `Object`
+* Requires: `audio`, `database`
+* Requires additional options
+* Example: `"audioplayer": { ... }`
+
+The `audioplayer` extension property loads the corresponding Standard Extension, and houses properties pertaining to its functionality.
+
+===== `autoplay`
+
+* Type: `Boolean`
+* Optional
+* Example: `"autoplay": true`
+
+The `autoplay` option indicates whether or not the audio clips on the queue should be automatically played after the currently playing audio ends.
+
+Omitting this option is akin to setting it to `false`.
+
+===== `delay`
+
+* Type: `Number` (`Integer`)
+* Optional
+* Example: `"delay": 350`
+
+The `delay` option specifies the delay time in milliseconds between each track. It is useful if you find tracks are cutting off too abruptly.
+
+An internal default of `250` is used if this option is omitted.
+
+===== `maxqueue`
+
+* Type: `Number` (`Integer`)
+* Required
+* Example: `"maxqueue": 10`
+
+The `maxqueue` option specifies maximum amount of tracks that can be queued up.
+
+===== `operator`
+
+* Type: `String`
+* Optional
+* Example: `"operator": "@"`
+
+The `operator` option specifies the shorthand prefix for the `play` command.
+
+With a global operator of `"!"` and an audio player operator of `"@"`, the two following statements would be equivalent.
+
+----
+!play songname
+@songname
+----
