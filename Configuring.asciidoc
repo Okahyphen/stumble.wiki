@@ -1,3 +1,5 @@
+:gh: https://github.com/Okahyphen
+
 = Make Stumble yours.
 
 == The Config
@@ -5,11 +7,11 @@
 Stumble instances are configured by way of a simple JavaScript object.
 
 For users of
-https://github.com/Okahyphen/stumble-cli[`stumble-cli`]
+{gh}/stumble-cli[`stumble-cli`]
 , the configuration object should be contained in a JSON file. It is passed to the command line application with the `--config` (`-c`) flag.
 
 For direct users of
-https://github.com/Okahyphen/stumble[`stumble`], the configuration object can be written directly in JS, or included (with `require`) from a JSON file.
+{gh}/stumble[`stumble`], the configuration object can be written directly in JS, or included (with `require`) from a JSON file.
 It is passed as the first and only argument to the `Stumble` constructor.
 
 The rest of the document will be an outline followed by explanations of each key & value in the configuration object.
@@ -175,7 +177,7 @@ The `cert` is a string value representing the path to an SSL certificate file.
 
 The `extensions` object contains properties representing extension names.
 It is primarily used to load extensions found in the
-https://github.com/Okahyphen/stumble/wiki/Standard-Extension-Library[Standard Extension Library], and to specify options for said extensions.
+{gh}/stumble/wiki/Standard-Extension-Library[Standard Extension Library], and to specify options for said extensions.
 
 It _may_ be used by third party extensions, so long as their names do not conflict with any Standard Extensions. Do note that extraneous extensions will not be automatically loaded in any way, shape, or form.
 
@@ -251,6 +253,8 @@ The `gain` option specifies the audio playback gain level. It must be a _float_ 
 
 The `audioplayer` extension property loads the corresponding Standard Extension, and houses properties pertaining to its functionality.
 
+Options:
+
 ===== `autoplay`
 
 * Type: `Boolean`
@@ -293,3 +297,230 @@ With a global operator of `"!"` and an audio player operator of `"@"`, the two f
 !play songname
 @songname
 ----
+
+==== `audiostream`
+
+* Type: `Object`
+* Requires: `audio`, `database`, `parser`
+* Example: `"audiostream": { ... }`
+
+The `audiostream` extension property loads the corresponding Standard Extension, and houses properties pertaining to its functionality.
+
+Options:
+
+===== `maxsize`
+
+* Type: `Number` (`Integer`)
+* Optional
+* Example: `"maxsize": 2000000`
+
+The `maxsize` option specifies the maximum size of individual files, in bytes, to store on disk.
+
+==== `database`
+
+* Type: `Object`
+* Required by: `audiostream`, `io`, `permissions`
+* Requires additional options
+* Example: `"database": { ... }`
+
+The `database` extension property loads the corresponding Standard Extension, and houses properties pertaining to its functionality.
+
+Options:
+
+===== `location`
+
+* Type: `String`
+* Required
+* Example: `"location": "/path/to/my/database/file.db"`
+
+The `location` property specifies the file path and name of a database file to use.
+
+If the file does not exist, it will be created.
+
+Use the string `":memory:"` for a transient, in-memory database.
+
+==== `info`
+
+* Type: `Boolean`
+* Option-less
+* Example: `"info": true`
+
+The `info` extension property loads the corresponding Standard Extension. It has no options, no dependancies, and no dependents.
+
+==== `io`
+
+* Type: `Object`
+* Requires: `database`, `messenger`, `parser`
+* Example: `"io": { ... }`
+
+The `io` extension property loads the corresponding Standard Extension, and houses properties pertaining to its functionality.
+
+Options:
+
+===== `operator`
+
+* Type: `String`
+* Optional
+* Example: `"operator": "#"`
+
+The `operator` option specifies the shorthand prefix for the `get` command.
+
+With a global operator of `"!"` and an audio player operator of `"#"`, the two following statements would be equivalent.
+
+----
+!get foo
+#foo
+----
+
+==== `log`
+
+* Type: `Object`
+* Requires: `parser`
+* Requires additional options
+* Example: `"log": { ... }`
+
+The `log` extension property loads the corresponding Standard Extension, and houses properties pertaining to its functionality.
+
+Options:
+
+===== `directory`
+
+* Type: `String`
+* Required
+* Example: `"directory": "/path/to/my/logs"`
+
+The `directory` option specifies the directory used to store log files.
+
+Like all paths in the configuration, if not absolute, it is resolve relative to the _working directory_ responsible for executing Stumble.
+
+Take care to ensure the path is correct.
+
+==== `messenger`
+
+* Type: `Object`
+* Required by: `audioplayer`, `io`, `permissions`
+* Example: `"messenger": { ... }`
+
+The `messenger` extension property loads the corresponding Standard Extension, and houses properties pertaining to its functionality.
+
+Options:
+
+===== `textmessagelength`
+
+* Type: `Number` (`Integer`)
+* Optional
+* Example: `"textmessagelength": 4000`
+
+The `textmessagelength` option mirrors the `murmur.ini` server option of the same name, specifying the maximum number of characters that an individual message can contain.
+
+It defaults to the `murmur` default of `5000`.
+
+A non-positive integer (`[-Infinity, 0]`) will result in an unlimited text message size.
+
+==== `movement`
+
+* Type: `Object`
+* Example: `"movement": { ... }`
+
+The `movement` extension property loads the corresponding Standard Extension, and houses properties pertaining to its functionality. It has no options, no dependancies, and no dependents.
+
+Options:
+
+===== `afk`
+
+* Type: `String` or `Number` (`Integer`)
+* Optional
+* Example: `"afk": "The AFK Room"`
+
+The `afk` option specifies the name or ID of a given channel in the server for the bot to move to in the event that an `afk` command is issued.
+
+===== `home`
+
+* Type: `String` or `Number` (`Integer`)
+* Optional
+* Example: `"home": 3`
+
+The `home` option specifies the name or ID of a given channel in the server for the bot to move to in the event that an `home` command is issued.
+
+The bot also joins this channel upon entering the server.
+
+==== `parser`
+
+* Type: `Boolean`
+* Required by: `audiostream`, `io`, `log`, `permissions`
+* Option-less
+* Example: `"parser": true`
+
+The `parser` extension property loads the corresponding Standard Extension. It has no options, and no dependancies.
+
+==== `permissions`
+
+* Type: `Object`
+* Requires: `database`, `messenger`, `parser`
+* Example: `"permissions": { ... }`
+
+The `permissions` extension property loads the corresponding Standard Extension, and houses properties pertaining to its functionality.
+
+Options:
+
+===== `maxlevel`
+
+* Type: `Number` (`Unsigned Integer`)
+* Optional
+* Example: `"maxlevel": 50`
+
+The `maxlevel` option specifies the maximum level that can be set for a group in the permissions system.
+
+Defaults to `100`.
+
+===== `superuser`
+
+* Type: `String`
+* Optional
+* Example: `"superuser": "Jane"`
+
+The `superuser` option specifies the _username_ of a user to temporarily elevate in the permissions system, allowing them to execute *any* command.
+
+Use with care.
+
+===== `warningtime`
+
+* Type: `Number` (`Unsigned Integer`)
+* Optional
+* Example: `"warningtime": 45000`
+
+The `warningtime` option specifies the time in milliseconds to suppress warnings to the `superuser`, reminding them they are in an elevated permission state.
+
+Defaults to `60000.`
+
+==== `system`
+
+* Type: `Boolean`
+* Option-less
+* Example: `"system": true`
+
+The `system` extension property loads the corresponding Standard Extension. It has no options, no dependancies, and no dependents.
+
+==== `time`
+
+* Type: `Boolean`
+* Option-less
+* Example: `"time": true`
+
+The `time` extension property loads the corresponding Standard Extension. It has no options, no dependancies, and no dependents.
+
+==== `usersystem`
+
+* Type: `Boolean`
+* Option-less
+* Example: `"usersystem": true`
+
+The `usersystem` extension property loads the corresponding Standard Extension. It has no options, no dependancies, and no dependents.
+
+==== `util`
+
+* Type: `Boolean`
+* Option-less
+* Example: `"util": true`
+
+The `util` extension property loads the corresponding Standard Extension. It has no options, no dependancies, and no dependents.

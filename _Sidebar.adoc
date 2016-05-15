@@ -1,9 +1,0 @@
-:wiki: https://github.com/Okahyphen/stumble/wiki
-
-* {wiki}/[Home]
-* {wiki}/Getting-Started[Getting Started]
-* {wiki}/Configuring[Configuring]
-* {wiki}/Standard-Extension-Library[Standard Extension Library]
-* {wiki}/SEL-Command-Information[SEL Command Information]
-* {wiki}/API[API]
-* {wiki}/User-Guide[User Guide]
