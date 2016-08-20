@@ -51,6 +51,8 @@ This section of the wiki shows the outline of the configuration object.
 *** <<io,`operator`>>
 ** <<log,`log`>>
 *** <<log,`directory`>>
+** <<messenger,`messenger`>>
+*** <<messenger,`textmessagelength`>>
 ** <<movement,`movement`>>
 *** <<movement,`afk`>>
 *** <<movement,`home`>>
