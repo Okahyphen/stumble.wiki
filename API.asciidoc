@@ -2,9 +2,9 @@ The practical API provided by Stumble is the same as that of https://github.com/
 
 Additionally, instances of Stumble are event emitters. The main code base and the https://github.com/Okahyphen/stumble/wiki/Standard-Extension-Library[Standard Extension Library] emit the following events:
 
-* 'connect' -> (MumbleClientInstance)
-* 'ready' -> (void)
-* 'disconnect' -> (void)
-* 'message' -> (MessageString, MumbleUserInstance)
-* 'error' -> (ErrorObject)
-* 'connect-error' -> (ErrorObject)
+* `'connect'` -> (MumbleClientInstance)
+* `'ready'` -> (void)
+* `'disconnect'` -> (void)
+* `'message'` -> (MessageString, MumbleUserInstance)
+* `'error'` -> (ErrorObject)
+* `'connect-error'` -> (ErrorObject)
