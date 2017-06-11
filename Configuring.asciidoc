@@ -99,7 +99,7 @@ The `operator` is the string value that commands should be prefixed with, differ
 ----
 echo a regular message, ignored by Stumble.
 
-!echo a command, and it's message body.
+!echo a command, and its message body.
 ----
 
 '''
