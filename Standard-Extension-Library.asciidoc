@@ -1,0 +1,21 @@
+The Standard Extension Library contains a number of useful extensions that provide baseline functionality to a Stumble bot.
+
+The standard extensions are as followed:
+
+* `audio`
+* `audioplayer`
+* `audiostream`
+* `database`
+* `info`
+* `io`
+* `log`
+* `movement`
+* `parser`
+* `system`
+* `time`
+* `usersystem`
+* `util`
+
+Some of these extensions rely on others being loaded (e.g., `audioplayer` requires `audio`).
+
+For individual commands found in these extensions, see https://github.com/Okahyphen/stumble/wiki/SEL-Command-Information[SEL Command Information].
